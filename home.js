@@ -114,8 +114,10 @@ function readForm() {
   const repository = form.repository.value.trim();
   if (repository) payload.repository = repository;
 
-  const user = getUser();
-  payload.userId = editing && editing.userId ? editing.userId : user && user.id;
+  if (!editing) {
+    const user = getUser();
+    payload.userId = user && user.id;
+  }
   return payload;
 }
 
